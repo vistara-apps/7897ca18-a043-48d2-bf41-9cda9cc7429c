@@ -7,7 +7,8 @@ AgentBloom is a Next.js-based Base Mini App that enables users to launch, optimi
 ## Features
 
 ### 🤖 Agent Launch & Staking
-- Launch AI agents with direct payment ($5) or staking ($20 for credits)
+- Launch AI agents with direct payment ($5 USDC) or staking ($20 USDC for credits)
+- Payments processed via x402 protocol on Base network
 - Staked users receive preferential rates and bonus credits
 - 4.9% APY on staked amounts
 
@@ -30,6 +31,8 @@ AgentBloom is a Next.js-based Base Mini App that enables users to launch, optimi
 
 - **Framework**: Next.js 15 with App Router
 - **Blockchain**: Base (via OnchainKit & MiniKit)
+- **Payments**: x402-axios for USDC payments on Base
+- **Wallet**: Wagmi for wallet client integration
 - **Styling**: Tailwind CSS with custom design system
 - **AI**: OpenAI/OpenRouter integration
 - **TypeScript**: Full type safety throughout
@@ -65,6 +68,8 @@ Fill in your API keys:
 - `OPENAI_API_KEY` or `OPENROUTER_API_KEY`: For AI agent capabilities
 - Additional keys for Supabase and Turnkey (optional)
 
+**Note**: The x402 payment integration uses wagmi's useWalletClient hook and requires a connected Base wallet for USDC payments.
+
 4. Run the development server:
 ```bash
 npm run dev
@@ -91,10 +96,39 @@ npm run dev
 ### API Integration
 
 - **Base RPC**: On-chain transactions and balance checks
+- **x402-axios**: USDC payment processing on Base network
+- **Wagmi**: Wallet client integration for transaction signing
 - **Turnkey**: Secure wallet creation and transaction signing
 - **Supabase**: Backend data management and real-time updates
 - **OpenAI**: Core AI capabilities for agent intelligence
 - **Farcaster**: Social integration and Frame actions
+
+### X402 Payment Integration
+
+The application implements the x402 payment protocol for seamless USDC transactions on Base:
+
+#### Features
+- **Agent Launch Payments**: $5 USDC payments for launching AI agents
+- **Staking Payments**: $20 USDC payments for staking and earning credits
+- **Real-time Balance**: Live USDC balance display with refresh functionality
+- **Transaction Monitoring**: Real-time transaction confirmation tracking
+- **Error Handling**: Comprehensive error handling with user-friendly messages
+- **Payment Events**: Event-driven architecture for payment status updates
+
+#### Implementation Details
+- Uses `wagmi`'s `useWalletClient` hook for wallet integration
+- USDC contract address: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (Base)
+- Payment amounts: $5 USDC (agent launch), $20 USDC (staking)
+- Transaction confirmations tracked via Base network
+- Payment modal UI with step-by-step flow
+- Test panel for verifying integration (accessible via "X402 Tests" tab)
+
+#### Key Components
+- `lib/x402.ts`: Core x402 integration and payment processor
+- `lib/hooks/useX402Payment.ts`: React hook for payment operations
+- `components/PaymentModal.tsx`: Payment flow UI component
+- `components/USDCBalanceDisplay.tsx`: USDC balance display component
+- `components/X402TestPanel.tsx`: Testing interface for x402 integration
 
 ## Usage
 
