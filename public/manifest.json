@@ -1,0 +1,14 @@
+{
+  "name": "AgentBloom",
+  "description": "AgentBloom is a Base Mini App built with Zara.",
+  "image": "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=OG",
+  "external_url": "https://7897ca18-a043-48d2-bf41-9cda9cc7429c.vercel.app",
+  "properties": {
+    "app": {
+      "name": "AgentBloom",
+      "description": "AgentBloom is a Base Mini App built with Zara.",
+      "url": "https://7897ca18-a043-48d2-bf41-9cda9cc7429c.vercel.app",
+      "icon": "https://0co.to/images/zara-2.png"
+    }
+  }
+}

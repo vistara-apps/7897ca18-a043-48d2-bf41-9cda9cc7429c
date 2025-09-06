@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "AgentBloom",
+    "subtitle": "Built with Zara",
+    "description": "AgentBloom is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://7897ca18a04348d2bf419cda9cc7429c-fm2j.vercel.app",
+    "splashImageUrl": "https://7897ca18a04348d2bf419cda9cc7429c-fm2j.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://7897ca18a04348d2bf419cda9cc7429c-fm2j.vercel.app/image.png",
+    "tagline": "AgentBloom",
+    "screenshotUrls": [
+      "https://7897ca18a04348d2bf419cda9cc7429c-fm2j.vercel.app/screenshot.png",
+      "https://7897ca18a04348d2bf419cda9cc7429c-fm2j.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://7897ca18a04348d2bf419cda9cc7429c-fm2j.vercel.app/api/webhook"
+  }
+}
