@@ -8,6 +8,12 @@ import { AgentCard } from './AgentCard';
 import { BountyCard } from './BountyCard';
 import { StakingManager } from './StakingManager';
 import { PrimaryButton } from './ui/PrimaryButton';
+import { HamburgerMenu } from './ui/HamburgerMenu';
+import { MobileNavigation } from './ui/MobileNavigation';
+import { SkeletonLoader } from './ui/SkeletonLoader';
+import { EmptyState } from './ui/EmptyState';
+import { AnimatedCounter } from './ui/AnimatedCounter';
+import { ProgressBar } from './ui/ProgressBar';
 import { Plus, BarChart3, Wallet, Bot } from 'lucide-react';
 
 export function Dashboard() {
@@ -16,6 +22,7 @@ export function Dashboard() {
   const [bounties, setBounties] = useState<Bounty[]>([]);
   const [transactions, setTransactions] = useState<CreditTransaction[]>([]);
   const [activeTab, setActiveTab] = useState<'overview' | 'agents' | 'bounties' | 'staking'>('overview');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     // Load mock data
@@ -48,8 +55,58 @@ export function Dashboard() {
 
   if (!user) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+      <div className="min-h-screen">
+        {/* Header Skeleton */}
+        <header className="border-b border-white border-opacity-10 bg-black bg-opacity-20 backdrop-blur-md">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between h-16">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-white bg-opacity-10 rounded-lg animate-pulse"></div>
+                <div className="h-6 bg-white bg-opacity-10 rounded w-32 animate-pulse"></div>
+              </div>
+              <div className="hidden md:flex items-center gap-6">
+                {Array.from({ length: 4 }, (_, i) => (
+                  <div key={i} className="h-8 bg-white bg-opacity-10 rounded w-20 animate-pulse"></div>
+                ))}
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-8 bg-white bg-opacity-10 rounded w-24 animate-pulse"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Main Content Skeleton */}
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="space-y-8">
+            {/* Hero Section Skeleton */}
+            <div className="text-center space-y-4">
+              <div className="h-12 bg-white bg-opacity-10 rounded w-64 mx-auto animate-pulse"></div>
+              <div className="h-6 bg-white bg-opacity-10 rounded w-96 mx-auto animate-pulse"></div>
+              <div className="flex items-center justify-center gap-4">
+                <SkeletonLoader variant="button" className="w-32" />
+                <SkeletonLoader variant="button" className="w-32" />
+              </div>
+            </div>
+
+            {/* Stats Grid Skeleton */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <SkeletonLoader variant="metric" count={4} />
+            </div>
+
+            {/* Content Grid Skeleton */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="space-y-4">
+                <div className="h-6 bg-white bg-opacity-10 rounded w-32 animate-pulse"></div>
+                <SkeletonLoader variant="card" count={2} />
+              </div>
+              <div className="space-y-4">
+                <div className="h-6 bg-white bg-opacity-10 rounded w-40 animate-pulse"></div>
+                <SkeletonLoader variant="card" count={2} />
+              </div>
+            </div>
+          </div>
+        </main>
       </div>
     );
   }
@@ -67,58 +124,82 @@ export function Dashboard() {
               <h1 className="text-xl font-bold text-white">AgentBloom</h1>
             </div>
             
-            <nav className="hidden md:flex items-center gap-6">
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center gap-6" role="navigation" aria-label="Main navigation">
               <button
                 onClick={() => setActiveTab('overview')}
-                className={`px-3 py-2 rounded-lg transition-colors duration-200 ${
+                className={`px-3 py-2 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-opacity-50 ${
                   activeTab === 'overview' 
                     ? 'bg-white bg-opacity-10 text-white' 
                     : 'text-white text-opacity-70 hover:text-white'
                 }`}
+                aria-current={activeTab === 'overview' ? 'page' : undefined}
               >
                 Overview
               </button>
               <button
                 onClick={() => setActiveTab('agents')}
-                className={`px-3 py-2 rounded-lg transition-colors duration-200 ${
+                className={`px-3 py-2 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-opacity-50 ${
                   activeTab === 'agents' 
                     ? 'bg-white bg-opacity-10 text-white' 
                     : 'text-white text-opacity-70 hover:text-white'
                 }`}
+                aria-current={activeTab === 'agents' ? 'page' : undefined}
               >
                 Agents
               </button>
               <button
                 onClick={() => setActiveTab('bounties')}
-                className={`px-3 py-2 rounded-lg transition-colors duration-200 ${
+                className={`px-3 py-2 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-opacity-50 ${
                   activeTab === 'bounties' 
                     ? 'bg-white bg-opacity-10 text-white' 
                     : 'text-white text-opacity-70 hover:text-white'
                 }`}
+                aria-current={activeTab === 'bounties' ? 'page' : undefined}
               >
                 Bounties
               </button>
               <button
                 onClick={() => setActiveTab('staking')}
-                className={`px-3 py-2 rounded-lg transition-colors duration-200 ${
+                className={`px-3 py-2 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-opacity-50 ${
                   activeTab === 'staking' 
                     ? 'bg-white bg-opacity-10 text-white' 
                     : 'text-white text-opacity-70 hover:text-white'
                 }`}
+                aria-current={activeTab === 'staking' ? 'page' : undefined}
               >
                 Staking
               </button>
             </nav>
 
             <div className="flex items-center gap-3">
-              <Wallet className="w-5 h-5 text-white text-opacity-70" />
-              <span className="text-sm text-white text-opacity-70">
-                {user.walletAddress.slice(0, 6)}...{user.walletAddress.slice(-4)}
-              </span>
+              {/* Wallet Address */}
+              <div className="hidden sm:flex items-center gap-3">
+                <Wallet className="w-5 h-5 text-white text-opacity-70" />
+                <span className="text-sm text-white text-opacity-70">
+                  {user.walletAddress.slice(0, 6)}...{user.walletAddress.slice(-4)}
+                </span>
+              </div>
+              
+              {/* Mobile Menu Button */}
+              <div className="md:hidden">
+                <HamburgerMenu 
+                  isOpen={isMobileMenuOpen}
+                  onToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                />
+              </div>
             </div>
           </div>
         </div>
       </header>
+
+      {/* Mobile Navigation */}
+      <MobileNavigation
+        isOpen={isMobileMenuOpen}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -143,7 +224,7 @@ export function Dashboard() {
             </div>
 
             {/* Stats Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 slide-in-up">
               <CreditBalanceDisplay
                 balance={user.creditBalance}
                 stakedAmount={user.stakedAmount}
@@ -157,7 +238,9 @@ export function Dashboard() {
                   </div>
                   <div>
                     <p className="text-sm text-white text-opacity-70">Active Agents</p>
-                    <p className="text-lg font-semibold text-white">{agents.length}</p>
+                    <p className="text-lg font-semibold text-white">
+                      <AnimatedCounter value={agents.length} />
+                    </p>
                   </div>
                 </div>
               </div>
@@ -167,9 +250,16 @@ export function Dashboard() {
                   <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center">
                     <BarChart3 className="w-5 h-5 text-white" />
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <p className="text-sm text-white text-opacity-70">Success Rate</p>
-                    <p className="text-lg font-semibold text-white">89%</p>
+                    <p className="text-lg font-semibold text-white mb-2">
+                      <AnimatedCounter value={89} suffix="%" />
+                    </p>
+                    <ProgressBar 
+                      value={89} 
+                      variant="success" 
+                      size="sm"
+                    />
                   </div>
                 </div>
               </div>
@@ -181,14 +271,16 @@ export function Dashboard() {
                   </div>
                   <div>
                     <p className="text-sm text-white text-opacity-70">Total Earned</p>
-                    <p className="text-lg font-semibold text-white">$1,247</p>
+                    <p className="text-lg font-semibold text-white">
+                      <AnimatedCounter value={1247} prefix="$" />
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Recent Activity */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 fade-in">
               <div className="space-y-4">
                 <h3 className="text-xl font-semibold text-white">Your Agents</h3>
                 <div className="space-y-4">
@@ -228,15 +320,22 @@ export function Dashboard() {
               </PrimaryButton>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {agents.map((agent) => (
-                <AgentCard
-                  key={agent.agentId}
-                  agent={agent}
-                  onLaunch={handleLaunchAgent}
-                />
-              ))}
-            </div>
+            {agents.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {agents.map((agent) => (
+                  <AgentCard
+                    key={agent.agentId}
+                    agent={agent}
+                    onLaunch={handleLaunchAgent}
+                  />
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                variant="agents"
+                onAction={() => console.log('Create agent')}
+              />
+            )}
           </div>
         )}
 
@@ -250,15 +349,22 @@ export function Dashboard() {
               </PrimaryButton>
             </div>
             
-            <div className="space-y-4">
-              {bounties.map((bounty) => (
-                <BountyCard
-                  key={bounty.bountyId}
-                  bounty={bounty}
-                  onClaim={handleClaimBounty}
-                />
-              ))}
-            </div>
+            {bounties.length > 0 ? (
+              <div className="space-y-4">
+                {bounties.map((bounty) => (
+                  <BountyCard
+                    key={bounty.bountyId}
+                    bounty={bounty}
+                    onClaim={handleClaimBounty}
+                  />
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                variant="bounties"
+                onAction={() => console.log('Create bounty')}
+              />
+            )}
           </div>
         )}
 
